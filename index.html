@@ -30,9 +30,18 @@
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FFFFFF;
+            background-color: #1D82E6;
             color: #1A1A1A;
             overflow-x: hidden;
+        }
+
+        /* Canvas grid biru ala editor desain */
+        .design-canvas-bg {
+            background-color: #1D82E6;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+            background-size: 44px 44px;
         }
 
         /* Masking kata untuk animasi judul muncul per kata */
@@ -47,308 +56,388 @@
             will-change: transform, opacity;
         }
 
-        /* Highlight ala macOS */
-        .mac-highlight {
-            position: relative;
-            background-color: #A5D8FF;
-            color: #111827;
-            padding: 2px 12px;
-            display: inline-block;
-            border-radius: 4px;
-        }
-        .mac-highlight::before,
-        .mac-highlight::after {
-            content: '';
-            position: absolute;
-            width: 3px;
-            height: 114%;
-            background-color: #007AFF;
-            top: -7%;
-            border-radius: 2px;
-        }
-        .mac-highlight::before { left: -2px; }
-        .mac-highlight::after { right: -2px; }
-
-        /* Dock ala macOS */
-        .mac-dock {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        /* Spiral ring buku catatan */
+        .notebook-spiral {
+            background-image: radial-gradient(circle at 14px 50%, transparent 5px, #1D82E6 5.5px, #1D82E6 7px, transparent 7.5px);
+            background-size: 28px 26px;
+            background-repeat: repeat-y;
         }
 
-        /* Bubble Skill */
-        .imessage-bubble {
-            background-color: #007AFF;
-            color: white;
-            border-radius: 18px 18px 4px 18px;
+        /* Bingkai foto gaya perangko */
+        .stamp-frame {
+            background: #FFFFFF;
+            padding: 10px;
+            border: 2px dashed #CBD5E1;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
         }
-        .imessage-bubble-left {
-            background-color: #007AFF;
-            color: white;
-            border-radius: 18px 18px 18px 4px;
+
+        /* Floating toolbar ala editor */
+        .editor-toolbar {
+            background: #1E232B;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes ribbonScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ribbon-track {
+            display: flex;
+            width: max-content;
+            animation: ribbonScroll 22s linear infinite;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-200">
+<body class="antialiased selection:bg-lime-300 selection:text-neutral-900">
 
-    <!-- ==================== 1. HERO SECTION (TANPA FOTO, BERSIH) ==================== -->
-    <section class="relative bg-[#E2E2E5] pt-6 sm:pt-8 pb-20 sm:pb-28 px-4 overflow-hidden">
-        <!-- Menu Pill Atas -->
-        <nav class="hero-nav max-w-xl mx-auto flex flex-wrap justify-center gap-2 sm:gap-3 mb-14 sm:mb-20">
-            <a href="#about" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+    <!-- ==================== 1. CANVAS HERO + FLOATING TOOLBAR ==================== -->
+    <header class="design-canvas-bg relative pt-6 sm:pt-8 pb-16 sm:pb-24 px-4 overflow-hidden">
+        <!-- Dekorasi Aksen Lingkaran Hijau Limau -->
+        <div class="hidden sm:block pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full border-[28px] border-[#84E128] opacity-90"></div>
+        <div class="hidden sm:block pointer-events-none absolute top-52 -left-20 w-56 h-56 rounded-full border-[24px] border-[#84E128] opacity-90"></div>
+
+        <!-- Navigasi Pill Atas -->
+        <nav class="hero-nav relative z-20 max-w-xl mx-auto flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
+            <a href="#notebook" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-neutral-800 shadow-sm">
                 about me
             </a>
-            <a href="#links" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+            <a href="#works" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-neutral-800 shadow-sm">
+                karya & proyek
+            </a>
+            <a href="#links" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-neutral-800 shadow-sm">
                 links
             </a>
-            <a href="#projects" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
-                projects
-            </a>
-            <a href="#contact" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+            <a href="#contact" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-neutral-800 shadow-sm">
                 contact
             </a>
         </nav>
 
-        <!-- Teks Besar & Dock -->
-        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
-            <span class="hero-badge text-xs sm:text-sm font-semibold text-neutral-700 bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm mb-4">
-                Halo, Selamat Datang di
+        <!-- Judul Besar PORT / FOLIO + Tahun -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="hero-badge inline-block px-4 py-1 rounded-full bg-[#84E128] text-neutral-900 text-xs font-extrabold tracking-wide uppercase shadow-sm mb-4">
+                Muhammad Farhan • SMK RPL
             </span>
 
-            <h1 data-split-words class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-neutral-900 leading-none mb-4">
-                portfolio farhan
+            <h1 data-split-words class="text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tight text-white leading-[0.92] drop-shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
+                PORT FOLIO
             </h1>
 
-            <p class="hero-badge text-sm sm:text-lg font-medium text-neutral-600 max-w-xl mb-10">
-                <strong class="text-neutral-900">Muhammad Farhan</strong> — Siswa SMK Jurusan RPL yang hobi ngoding & desain grafis (Poster, Logo, dll).
+            <p class="hero-badge text-2xl sm:text-4xl font-extrabold text-white/95 tracking-widest mt-3">
+                2026
             </p>
 
-            <!-- Dock Ikon Aplikasi -->
-            <div class="hero-dock mac-dock px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl flex items-center gap-2.5 sm:gap-4">
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="VS Code">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-red-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Laravel">
-                    <i class="fab fa-laravel"></i>
-                </div>
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Android Studio">
-                    <i class="fab fa-android"></i>
-                </div>
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="MySQL">
-                    <i class="fas fa-database"></i>
-                </div>
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Desain Poster & Logo">
+            <p class="hero-badge text-xs sm:text-base font-medium text-white/90 max-w-xl mx-auto mt-4">
+                Suka ngoding (Web, API, Android) dan senang banget ngedit poster, bikin logo, serta desain grafis lainnya.
+            </p>
+
+            <!-- Dua Badge Ikon: Desain & Coding -->
+            <div class="mt-8 flex items-center justify-center gap-4">
+                <div class="motion-hover inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 text-white text-xs font-extrabold shadow-lg cursor-default" title="Edit Poster, Logo & Desain">
                     <i class="fas fa-pen-nib"></i>
+                    <span>DESAIN</span>
                 </div>
-                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-pink-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Figma & Grafis">
-                    <i class="fab fa-figma"></i>
+                <div class="motion-hover inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#1E232B] text-lime-300 text-xs font-extrabold border border-white/20 shadow-lg cursor-default" title="Web, API & Android">
+                    <i class="fas fa-code"></i>
+                    <span>CODING</span>
                 </div>
+            </div>
+
+            <!-- Floating Toolbar Ala Editor -->
+            <div class="hero-dock animate-float editor-toolbar inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 rounded-2xl text-white/90 mt-6">
+                <button type="button" data-tool-label="Mode: Pilih & Eksplorasi Karya" class="tool-btn w-8 h-8 rounded-lg bg-[#1D82E6] text-white flex items-center justify-center text-xs transition" title="Select">
+                    <i class="fas fa-mouse-pointer"></i>
+                </button>
+                <button type="button" data-tool-label="Mode: Struktur & Grid RPL" class="tool-btn w-8 h-8 rounded-lg text-white/80 hover:bg-white/10 flex items-center justify-center text-xs transition" title="Grid & Sistem">
+                    <i class="fas fa-hashtag"></i>
+                </button>
+                <button type="button" data-tool-label="Mode: Layout & UI Card" class="tool-btn w-8 h-8 rounded-lg text-white/80 hover:bg-white/10 flex items-center justify-center text-xs transition" title="Layout & Frame">
+                    <i class="far fa-square"></i>
+                </button>
+                <button type="button" data-tool-label="Mode: Bikin Logo & Ilustrasi" class="tool-btn w-8 h-8 rounded-lg text-white/80 hover:bg-white/10 flex items-center justify-center text-xs transition" title="Logo & Vector">
+                    <i class="fas fa-pen-nib"></i>
+                </button>
+                <button type="button" data-tool-label="Mode: Edit Poster & Tipografi" class="tool-btn w-8 h-8 rounded-lg text-white/80 hover:bg-white/10 flex items-center justify-center text-xs transition" title="Poster & Poster Text">
+                    <i class="fas fa-font"></i>
+                </button>
+                <span id="toolbarStatus" class="border-l border-white/15 pl-3 pr-1 text-[11px] font-semibold text-lime-300">
+                    CODING • POSTER • LOGO
+                </span>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== 2. ABOUT ME SECTION (SATU-SATUNYA TEMPAT FOTO) ==================== -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
-        <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <!-- Ribbon Hijau Limau Memanjang -->
+        <div class="mt-12 -mx-4 bg-[#84E128] py-2.5 overflow-hidden shadow-md rotate-[-0.6deg]">
+            <div class="ribbon-track text-[11px] sm:text-xs font-extrabold tracking-[0.25em] text-neutral-900 uppercase whitespace-nowrap">
+                <span class="mx-6">PORTOFOLIO • CODING • DESAIN</span>
+                <span class="mx-6">PORTOFOLIO • CODING • DESAIN</span>
+                <span class="mx-6">PORTOFOLIO • CODING • DESAIN</span>
+                <span class="mx-6">PORTOFOLIO • CODING • DESAIN</span>
+            </div>
+        </div>
+    </header>
 
-            <!-- Kolom Kiri: SATU-SATUNYA FOTO + Baris Tools -->
-            <div class="motion-card md:col-span-5 flex flex-col items-center">
-                <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE FOTOMU (misal: src="foto-farhan.png") -->
-                <img
-                    src="3.jpeg"
-                    alt="Foto Muhammad Farhan"
-                    data-parallax="22"
-                    class="motion-hover w-60 sm:w-68 h-72 sm:h-84 object-cover rounded-3xl border border-neutral-200 shadow-lg mb-5"
-                />
-
-                <div class="flex flex-wrap justify-center gap-2 bg-neutral-100 p-2.5 rounded-2xl border border-neutral-200 shadow-sm">
-                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center text-xs font-bold cursor-default">HTML/CSS</span>
-                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Laravel</span>
-                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Kotlin</span>
-                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-pink-500 text-white flex items-center justify-center text-xs font-bold cursor-default">Poster</span>
-                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Logo</span>
+    <!-- ==================== 2. HALAMAN BUKU CATATAN (PROFIL + 1 FOTO) ==================== -->
+    <main id="notebook" class="design-canvas-bg px-4 sm:px-6 pb-20">
+        <div class="max-w-5xl mx-auto bg-[#FBF9F2] rounded-3xl shadow-2xl border border-black/10 overflow-hidden relative">
+            <!-- Tab Pembatas Warna di Atas -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-6 sm:px-8 pt-3 bg-[#EFECE1] border-b border-black/5">
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 rounded-t-lg bg-amber-300 text-[10px] font-extrabold text-neutral-900">01. PROFIL</span>
+                    <span class="px-3 py-1 rounded-t-lg bg-orange-400 text-[10px] font-extrabold text-white">02. SKILL</span>
+                    <span class="px-3 py-1 rounded-t-lg bg-sky-400 text-[10px] font-extrabold text-white">03. KARYA</span>
                 </div>
+                <span class="text-[10px] font-bold text-neutral-500 pb-2 hidden sm:inline">
+                    Klik kartu karya untuk lihat detail
+                </span>
             </div>
 
-            <!-- Kolom Kanan: Judul Per Kata & Info -->
-            <div class="md:col-span-7">
-                <h2 class="text-3xl sm:text-4xl font-bold mb-5">
-                    <span class="mac-highlight">
-                        <span data-split-words>about me</span>
-                    </span>
-                </h2>
+            <div class="grid md:grid-cols-12">
+                <!-- Kolom Spiral Kiri -->
+                <div class="hidden md:block md:col-span-1 notebook-spiral bg-[#F3EFE2] border-r border-black/10"></div>
 
-                <p class="motion-card text-neutral-600 text-sm sm:text-base leading-relaxed mb-4">
-                    Halo! Saya <strong class="text-neutral-900">Muhammad Farhan</strong>, siswa SMK jurusan <strong class="text-neutral-900">Rekayasa Perangkat Lunak (RPL)</strong>. Selain suka ngoding untuk membuat website, REST API, dan aplikasi Android, saya juga senang banget <strong class="text-neutral-900">ngedit poster, bikin logo, dan merancang desain visual</strong> lainnya.
-                </p>
-                <p class="motion-card text-neutral-600 text-sm sm:text-base leading-relaxed mb-6">
-                    Kombinasi dunia koding dan desain bikin saya terbiasa mikirin alur sistem sekaligus tampilan visual yang menarik, rapi, dan enak dilihat.
-                </p>
+                <!-- Isi Halaman Buku -->
+                <div class="md:col-span-11 p-6 sm:p-10 md:p-12">
+                    <div class="grid md:grid-cols-12 gap-8 items-start">
 
-                <!-- Pendidikan & Bidang (Gaya Folder Biru macOS) -->
-                <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">Bidang & Kesukaan</h3>
-                <div class="space-y-3 mb-7">
-                    <div class="motion-card motion-hover flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-sm">
-                        <i class="fas fa-folder text-3xl text-[#38A1F3]"></i>
-                        <div>
-                            <p class="text-sm font-bold text-neutral-900">Programming (SMK RPL)</p>
-                            <p class="text-xs text-neutral-500">Web Laravel, MySQL, REST API & Aplikasi Android Kotlin</p>
+                        <!-- Kiri: Sapaan, Cerita, Bidang & Chips Skill -->
+                        <div class="md:col-span-7">
+                            <div class="inline-block bg-amber-200/90 px-3 py-1 rounded-md text-[11px] font-bold text-neutral-800 mb-3">
+                                ✦ Catatan Singkat Muhammad Farhan
+                            </div>
+
+                            <h2 data-split-words class="text-3xl sm:text-5xl font-extrabold text-[#1565C0] tracking-tight mb-4">
+                                Hi! It’s Farhan
+                            </h2>
+
+                            <p class="motion-card text-neutral-700 text-sm sm:text-base leading-relaxed mb-4">
+                                — Siswa SMK jurusan <strong class="text-neutral-900">Rekayasa Perangkat Lunak (RPL)</strong>. Selain suka <strong class="text-neutral-900">ngoding</strong> (membuat web, API, dan aplikasi Android), saya juga suka banget <strong class="text-neutral-900">ngedit poster, bikin logo, dan merancang desain visual</strong> lainnya.
+                            </p>
+
+                            <p class="motion-card text-neutral-600 text-xs sm:text-sm leading-relaxed mb-5">
+                                Senang menggabungkan logika pemrograman dengan sentuhan visual yang rapi, menarik, dan komunikatif—baik untuk tugas sekolah, proyek pribadi, maupun kebutuhan desain event dan identitas brand.
+                            </p>
+
+                            <!-- Baris Skill & Minat -->
+                            <div class="flex flex-wrap gap-1.5 mb-7">
+                                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200 text-[11px] font-bold text-neutral-700 shadow-2xs">Web & API</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white border border-neutral-200 text-[11px] font-bold text-neutral-700 shadow-2xs">Android</span>
+                                <span class="px-2.5 py-1 rounded-full bg-lime-100 border border-lime-300 text-[11px] font-bold text-neutral-900 shadow-2xs">Edit Poster</span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-bold text-neutral-900 shadow-2xs">Bikin Logo</span>
+                                <span class="px-2.5 py-1 rounded-full bg-sky-100 border border-sky-200 text-[11px] font-bold text-[#1565C0] shadow-2xs">Desain Grafis</span>
+                            </div>
+
+                            <!-- Daftar Bidang & Kesukaan -->
+                            <h3 class="text-sm font-extrabold text-neutral-900 flex items-center gap-2 mb-4">
+                                <i class="fas fa-briefcase text-[#1565C0]"></i>
+                                Bidang & Kesukaan
+                            </h3>
+
+                            <div class="space-y-4 text-xs sm:text-sm">
+                                <div class="motion-card motion-hover flex gap-4 p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-sm">
+                                    <div class="w-24 shrink-0 text-[11px] font-bold text-[#1565C0] uppercase">
+                                        SMK RPL<br><span class="text-neutral-400 font-semibold">CODING</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-neutral-900">Web, REST API & Android</p>
+                                        <p class="text-xs text-neutral-500 mt-0.5">Membangun aplikasi web, database, dan antarmuka yang fungsional.</p>
+                                    </div>
+                                </div>
+
+                                <div class="motion-card motion-hover flex gap-4 p-3.5 rounded-2xl bg-white border border-neutral-200/80 shadow-sm">
+                                    <div class="w-24 shrink-0 text-[11px] font-bold text-emerald-600 uppercase">
+                                        DESAIN<br><span class="text-neutral-400 font-semibold">POSTER & LOGO</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-neutral-900">Edit Poster, Logo & Visual Lainnya</p>
+                                        <p class="text-xs text-neutral-500 mt-0.5">Poster kegiatan, desain logo, banner, dan aset grafis kreatif.</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="motion-card motion-hover flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-sm">
-                        <i class="fas fa-folder text-3xl text-[#38A1F3]"></i>
-                        <div>
-                            <p class="text-sm font-bold text-neutral-900">Desain Grafis — Edit Poster, Logo & Lainnya</p>
-                            <p class="text-xs text-neutral-500">Poster event/promosi, identitas logo, banner & konten visual kreatif</p>
+
+                        <!-- Kanan: SATU-SATUNYA FOTO + Kartu Kontak (Email, GitHub, Instagram) -->
+                        <div id="links" class="md:col-span-5 flex flex-col items-center">
+                            <!-- SATU-SATUNYA FOTO: Ganti src dengan nama file fotomu -->
+                            <div class="motion-card motion-hover relative mt-2 mb-6">
+                                <div class="w-6 h-8 bg-neutral-300 border border-neutral-400 rounded-sm mx-auto -mb-3 relative z-20 shadow"></div>
+                                <div class="stamp-frame rounded-xl relative z-10">
+                                    <img
+                                        src="3.jpeg"
+                                        alt="Foto Muhammad Farhan"
+                                        data-parallax="18"
+                                        class="w-52 sm:w-56 h-60 sm:h-64 object-cover rounded-lg"
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Stiker Kuning Kontak (Hanya Email, GitHub, Instagram) -->
+                            <div id="contact" class="motion-card w-full max-w-xs bg-[#FDE047] rounded-2xl p-4 shadow-md border border-yellow-400/70 rotate-[1deg]">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <p class="text-xs font-extrabold text-neutral-900">Hit Me Up On:</p>
+                                    <button type="button" id="copyEmailBtn" class="px-2 py-0.5 rounded-md bg-white/80 hover:bg-white text-[10px] font-bold text-neutral-800 transition" title="Salin Email">
+                                        Salin Email
+                                    </button>
+                                </div>
+                                <div class="space-y-2 text-xs font-bold text-neutral-800">
+                                    <a href="mailto:mf4arhan@gmail.com" class="flex items-center gap-2 hover:text-[#1565C0] transition">
+                                        <span class="w-6 h-6 rounded-md bg-white flex items-center justify-center text-neutral-900 shadow-xs">
+                                            <i class="fas fa-envelope text-[11px]"></i>
+                                        </span>
+                                        <span id="emailText">mf4arhan@gmail.com</span>
+                                    </a>
+                                    <a href="https://github.com/" target="_blank" class="flex items-center gap-2 hover:text-[#1565C0] transition">
+                                        <span class="w-6 h-6 rounded-md bg-white flex items-center justify-center text-neutral-900 shadow-xs">
+                                            <i class="fab fa-github text-xs"></i>
+                                        </span>
+                                        <span>github.com/mfarhan156</span>
+                                    </a>
+                                    <a href="https://instagram.com/" target="_blank" class="flex items-center gap-2 hover:text-pink-600 transition">
+                                        <span class="w-6 h-6 rounded-md bg-white flex items-center justify-center text-pink-600 shadow-xs">
+                                            <i class="fab fa-instagram text-xs"></i>
+                                        </span>
+                                        <span>@muf12hn</span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="flex flex-col gap-2.5 max-w-sm">
-                    <div class="motion-card motion-hover imessage-bubble self-end px-4 py-2.5 text-xs font-semibold shadow-sm">
-                        Ngoding — Web Laravel, API & Android Kotlin
                     </div>
-                    <div class="motion-card motion-hover imessage-bubble-left self-start px-4 py-2.5 text-xs font-semibold shadow-sm">
-                        Desain — Edit Poster, Bikin Logo & Visual Lainnya
-                    </div>
+
+                    <!-- ==================== 3. KARYA & KESUKAAN (DENGAN FILTER & DETAIL MODAL) ==================== -->
+                    <section id="works" class="mt-12 pt-8 border-t border-neutral-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                            <h3 data-split-words class="text-2xl sm:text-3xl font-extrabold text-neutral-900">
+                                Fokus Karya & Kesukaan
+                            </h3>
+
+                            <!-- Tombol Filter Kategori -->
+                            <div class="flex flex-wrap gap-1.5" id="workFilters">
+                                <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-full bg-[#1565C0] text-white text-xs font-bold transition">
+                                    Semua
+                                </button>
+                                <button type="button" data-filter="coding" class="filter-btn px-3 py-1 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100 text-xs font-bold transition">
+                                    Coding
+                                </button>
+                                <button type="button" data-filter="poster" class="filter-btn px-3 py-1 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100 text-xs font-bold transition">
+                                    Poster
+                                </button>
+                                <button type="button" data-filter="logo" class="filter-btn px-3 py-1 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100 text-xs font-bold transition">
+                                    Logo & Grafis
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-4" id="worksGrid">
+                            <article
+                                data-category="coding"
+                                data-title="Web, REST API & Aplikasi Android"
+                                data-badge="01 • Coding"
+                                data-desc="Suka ngebangun aplikasi web, REST API, dan aplikasi Android selama belajar di SMK jurusan RPL dengan alur data yang rapi."
+                                data-tools="Web • REST API • Android"
+                                class="work-card motion-card motion-hover cursor-pointer p-5 rounded-2xl bg-white border border-neutral-200 shadow-xs flex flex-col justify-between"
+                            >
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#1565C0] text-[11px] font-bold mb-2">01 • Coding</span>
+                                    <h4 class="font-bold text-neutral-900 text-sm mb-1">Web, API & Android</h4>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Suka ngebangun aplikasi web, REST API, dan aplikasi Android selama belajar di RPL.</p>
+                                </div>
+                                <span class="mt-4 text-[11px] font-bold text-[#1565C0] inline-flex items-center gap-1">
+                                    Lihat detail <i class="fas fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </article>
+
+                            <article
+                                data-category="poster"
+                                data-title="Edit Poster Kreatif & Visual Event"
+                                data-badge="02 • Poster"
+                                data-desc="Senang ngedit poster kegiatan, informasi, dan konten visual dengan komposisi warna, tipografi, dan tata letak yang menarik perhatian."
+                                data-tools="Poster • Layout • Tipografi"
+                                class="work-card motion-card motion-hover cursor-pointer p-5 rounded-2xl bg-white border border-neutral-200 shadow-xs flex flex-col justify-between"
+                            >
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-lime-200 text-neutral-900 text-[11px] font-bold mb-2">02 • Poster</span>
+                                    <h4 class="font-bold text-neutral-900 text-sm mb-1">Edit Poster Kreatif</h4>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Senang ngedit poster event, informasi, dan konten visual dengan tata letak yang menarik.</p>
+                                </div>
+                                <span class="mt-4 text-[11px] font-bold text-emerald-700 inline-flex items-center gap-1">
+                                    Lihat detail <i class="fas fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </article>
+
+                            <article
+                                data-category="logo"
+                                data-title="Bikin Logo & Desain Grafis Lainnya"
+                                data-badge="03 • Logo & Grafis"
+                                data-desc="Hobi bikin logo, banner, dan berbagai desain grafis lainnya agar identitas visual terlihat khas, simpel, dan mudah diingat."
+                                data-tools="Logo • Identitas Visual • Grafis"
+                                class="work-card motion-card motion-hover cursor-pointer p-5 rounded-2xl bg-white border border-neutral-200 shadow-xs flex flex-col justify-between"
+                            >
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-neutral-900 text-[11px] font-bold mb-2">03 • Logo & Grafis</span>
+                                    <h4 class="font-bold text-neutral-900 text-sm mb-1">Bikin Logo & Desain Grafis</h4>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Hobi bikin logo, banner, dan berbagai desain grafis lainnya sesuai kebutuhan.</p>
+                                </div>
+                                <span class="mt-4 text-[11px] font-bold text-amber-700 inline-flex items-center gap-1">
+                                    Lihat detail <i class="fas fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </article>
+                        </div>
+                    </section>
                 </div>
             </div>
-
         </div>
-    </section>
+    </main>
 
-    <!-- ==================== 3. FOLDER LINKS ALA MACOS (TANPA FOTO TENGAH) ==================== -->
-    <section id="links" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
-        <div class="text-center mb-10">
-            <h2 data-split-words class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900">
-                karya & tautan
-            </h2>
-            <p class="motion-card text-xs sm:text-sm text-neutral-500 mt-2">
-                Klik folder di bawah untuk melihat CV, repositori kode, desain, maupun Instagram saya.
-            </p>
+    <!-- ==================== 4. FOOTER ==================== -->
+    <footer class="design-canvas-bg pb-14 px-4 text-center text-white">
+        <div class="max-w-xl mx-auto flex flex-wrap justify-center items-center gap-3 text-xs font-semibold">
+            <a href="mailto:muhammadfarhan@example.com" class="hover:text-lime-300 transition">Email</a>
+            <span class="text-white/40">•</span>
+            <a href="https://github.com/" target="_blank" class="hover:text-lime-300 transition">GitHub</a>
+            <span class="text-white/40">•</span>
+            <a href="https://instagram.com/" target="_blank" class="hover:text-lime-300 transition">Instagram</a>
         </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-10 max-w-2xl mx-auto py-4">
-            <a href="#projects" data-lenis-link class="motion-card motion-hover group flex flex-col items-center text-center">
-                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
-                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">CV & Resume</span>
-            </a>
-
-            <a href="https://github.com/" target="_blank" class="motion-card motion-hover group flex flex-col items-center text-center">
-                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
-                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">GitHub Repo</span>
-            </a>
-
-            <a href="#projects" data-lenis-link class="motion-card motion-hover group flex flex-col items-center text-center">
-                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
-                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">Desain & Logo</span>
-            </a>
-
-            <!-- Ganti href di bawah dengan link Instagram kamu -->
-            <a href="https://instagram.com/" target="_blank" class="motion-card motion-hover group flex flex-col items-center text-center">
-                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
-                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2 inline-flex items-center gap-1">
-                    <i class="fab fa-instagram text-pink-500"></i> Instagram
-                </span>
-            </a>
-        </div>
-    </section>
-
-    <!-- ==================== 4. TABLE OF CONTENT (PROYEK & DESAIN) ==================== -->
-    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h2 data-split-words class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 mb-12 sm:mb-14">
-            table of content
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
-
-            <!-- Card 01: Ngoding -->
-            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm">
-                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(01)</p>
-                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
-                    <i class="fas fa-code text-5xl sm:text-6xl text-amber-500"></i>
-                </div>
-                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-yellow-300 text-neutral-900 text-xs font-bold shadow-sm">
-                    Web & API Coding
-                </span>
-                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
-                    Aplikasi CRUD Laravel, MySQL & REST API autentikasi token
-                </p>
-            </a>
-
-            <!-- Card 02: Desain Poster & Logo -->
-            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm">
-                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(02)</p>
-                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-purple-50 border-2 border-purple-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
-                    <i class="fas fa-bezier-curve text-5xl sm:text-6xl text-purple-500"></i>
-                </div>
-                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-purple-200 text-neutral-900 text-xs font-bold shadow-sm">
-                    Poster & Logo Design
-                </span>
-                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
-                    Edit poster kreatif, pembuatan logo, serta desain grafis lainnya
-                </p>
-            </a>
-
-            <!-- Card 03: Android Kotlin -->
-            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm sm:col-span-2 md:col-span-1">
-                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(03)</p>
-                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-pink-50 border-2 border-pink-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
-                    <i class="fas fa-mobile-screen-button text-5xl sm:text-6xl text-pink-500"></i>
-                </div>
-                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-pink-200 text-neutral-900 text-xs font-bold shadow-sm">
-                    Android Kotlin
-                </span>
-                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
-                    Aplikasi mobile Android dengan antarmuka modern & Room DB
-                </p>
-            </a>
-
-        </div>
-    </section>
-
-    <!-- ==================== 5. FOOTER / LET'S WORK TOGETHER ==================== -->
-    <footer id="contact" class="py-16 sm:py-24 px-4 text-center border-t border-neutral-100">
-        <div class="max-w-xl mx-auto">
-            <h2 data-split-words class="text-3xl sm:text-5xl font-bold tracking-tight text-neutral-900 leading-tight mb-5">
-                let's work together
-            </h2>
-
-            <p class="motion-card text-xs sm:text-sm text-neutral-500 mb-6">
-                Terbuka untuk kesempatan PKL, proyek ngoding, maupun pesanan desain poster, logo & visual lainnya.
-            </p>
-
-            <div class="motion-card inline-flex flex-wrap justify-center items-center gap-3 sm:gap-4 px-6 py-3 rounded-full border border-neutral-200 shadow-sm text-xs font-semibold text-neutral-700 mb-8 bg-white">
-                <a href="mailto:muhammadfarhan@example.com" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
-                    <i class="fas fa-envelope text-neutral-500"></i> Email
-                </a>
-                <span class="text-neutral-300">|</span>
-                <a href="https://github.com/" target="_blank" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
-                    <i class="fab fa-github text-neutral-700"></i> GitHub
-                </a>
-                <span class="text-neutral-300">|</span>
-                <!-- Ganti href di bawah dengan link Instagram kamu -->
-                <a href="https://instagram.com/" target="_blank" class="hover:text-pink-600 transition inline-flex items-center gap-1.5">
-                    <i class="fab fa-instagram text-pink-500"></i> Instagram
-                </a>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-[11px] text-neutral-400">
-                <span>muhammadfarhan@example.com</span>
-                <span>•</span>
-                <span>Muhammad Farhan — RPL & Desain</span>
-                <span>•</span>
-                <span>Indonesia</span>
-            </div>
-        </div>
+        <p class="text-[11px] text-white/75 mt-3">
+            Muhammad Farhan • SMK RPL • Coding, Poster, Logo & Desain
+        </p>
     </footer>
 
-    <!-- ==================== SCRIPT ANIMASI (LENIS + GSAP + SPRING MOTION) ==================== -->
+    <!-- ==================== MODAL DETAIL KARYA ==================== -->
+    <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+        <div class="bg-[#FBF9F2] max-w-md w-full rounded-3xl p-6 border border-black/10 shadow-2xl relative">
+            <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100 flex items-center justify-center text-xs absolute top-4 right-4" aria-label="Tutup">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-sky-100 text-[#1565C0] text-[11px] font-bold mb-3"></span>
+            <h4 id="modalTitle" class="text-xl font-extrabold text-neutral-900 mb-2"></h4>
+            <p id="modalDesc" class="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4"></p>
+            <div class="p-3 rounded-2xl bg-white border border-neutral-200 text-xs font-semibold text-neutral-700">
+                Fokus / Alat: <span id="modalTools" class="text-[#1565C0]"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKASI & TOMBOL KE ATAS ==================== -->
+    <div id="toastNotice" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-neutral-900 text-lime-300 text-xs font-bold shadow-xl border border-white/15">
+        Email berhasil disalin!
+    </div>
+
+    <button type="button" id="backToTopBtn" class="fixed bottom-5 right-5 z-40 hidden w-10 h-10 rounded-full bg-white text-neutral-900 border border-neutral-200 shadow-lg hover:bg-lime-300 transition items-center justify-center text-sm" title="Kembali ke atas">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==================== SCRIPT ANIMASI & INTERAKSI ==================== -->
     <script>
         window.addEventListener("DOMContentLoaded", () => {
-            // 1. INISIALISASI LENIS SMOOTH SCROLL
             let lenis = null;
             if (typeof Lenis !== "undefined") {
                 lenis = new Lenis({
@@ -369,7 +458,6 @@
                 gsap.ticker.lagSmoothing(0);
             }
 
-            // Smooth scroll saat klik menu navigasi
             document.querySelectorAll("[data-lenis-link]").forEach((anchor) => {
                 anchor.addEventListener("click", (e) => {
                     const targetId = anchor.getAttribute("href");
@@ -385,17 +473,129 @@
                 });
             });
 
-            // 2. DAFTARKAN SCROLLTRIGGER
+            // Interaksi tombol pada floating toolbar
+            const toolButtons = document.querySelectorAll(".tool-btn");
+            const toolbarStatus = document.getElementById("toolbarStatus");
+            toolButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    toolButtons.forEach((b) => {
+                        b.classList.remove("bg-[#1D82E6]", "text-white");
+                        b.classList.add("text-white/80", "hover:bg-white/10");
+                    });
+                    btn.classList.add("bg-[#1D82E6]", "text-white");
+                    btn.classList.remove("text-white/80", "hover:bg-white/10");
+                    if (toolbarStatus && btn.dataset.toolLabel) {
+                        toolbarStatus.textContent = btn.dataset.toolLabel;
+                    }
+                });
+            });
+
+            // Filter kategori karya
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const workCards = document.querySelectorAll(".work-card");
+            filterBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const filterVal = btn.dataset.filter;
+                    filterBtns.forEach((b) => {
+                        b.classList.remove("bg-[#1565C0]", "text-white", "border-transparent");
+                        b.classList.add("bg-white", "border", "border-neutral-200", "text-neutral-700");
+                    });
+                    btn.classList.remove("bg-white", "border", "border-neutral-200", "text-neutral-700");
+                    btn.classList.add("bg-[#1565C0]", "text-white");
+
+                    workCards.forEach((card) => {
+                        if (filterVal === "all" || card.dataset.category === filterVal) {
+                            card.classList.remove("hidden");
+                        } else {
+                            card.classList.add("hidden");
+                        }
+                    });
+                });
+            });
+
+            // Modal detail saat kartu karya diklik
+            const workModal = document.getElementById("workModal");
+            const closeModalBtn = document.getElementById("closeModalBtn");
+            const modalBadge = document.getElementById("modalBadge");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalDesc = document.getElementById("modalDesc");
+            const modalTools = document.getElementById("modalTools");
+
+            workCards.forEach((card) => {
+                card.addEventListener("click", () => {
+                    modalBadge.textContent = card.dataset.badge || "";
+                    modalTitle.textContent = card.dataset.title || "";
+                    modalDesc.textContent = card.dataset.desc || "";
+                    modalTools.textContent = card.dataset.tools || "";
+                    workModal.classList.remove("hidden");
+                    workModal.classList.add("flex");
+                });
+            });
+
+            function closeModal() {
+                workModal.classList.add("hidden");
+                workModal.classList.remove("flex");
+            }
+
+            closeModalBtn.addEventListener("click", closeModal);
+            workModal.addEventListener("click", (e) => {
+                if (e.target === workModal) closeModal();
+            });
+
+            // Salin email cepat + toast
+            const copyEmailBtn = document.getElementById("copyEmailBtn");
+            const emailText = document.getElementById("emailText");
+            const toastNotice = document.getElementById("toastNotice");
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toastNotice.textContent = msg;
+                toastNotice.classList.remove("hidden");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastNotice.classList.add("hidden");
+                }, 2200);
+            }
+
+            copyEmailBtn.addEventListener("click", () => {
+                const email = emailText ? emailText.textContent.trim() : "";
+                if (email && navigator.clipboard) {
+                    navigator.clipboard.writeText(email).then(() => {
+                        showToast("Email disalin: " + email);
+                    }).catch(() => {
+                        showToast("Email: " + email);
+                    });
+                }
+            });
+
+            // Tombol Back to Top
+            const backToTopBtn = document.getElementById("backToTopBtn");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 360) {
+                    backToTopBtn.classList.remove("hidden");
+                    backToTopBtn.classList.add("flex");
+                } else {
+                    backToTopBtn.classList.add("hidden");
+                    backToTopBtn.classList.remove("flex");
+                }
+            });
+
+            backToTopBtn.addEventListener("click", () => {
+                if (lenis) {
+                    lenis.scrollTo(0);
+                } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            });
+
             gsap.registerPlugin(ScrollTrigger);
 
-            // 3. ANIMASI HERO SAAT PERTAMA DIBUKA
             const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
             heroTl
-                .from(".hero-nav", { y: -25, opacity: 0, duration: 0.6 })
-                .from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
-                .from(".hero-dock", { y: 30, opacity: 0, scale: 0.95, duration: 0.6 }, "-=0.2");
+                .from(".hero-nav", { y: -22, opacity: 0, duration: 0.55 })
+                .from(".hero-badge", { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, "-=0.25")
+                .from(".hero-dock", { y: 26, opacity: 0, scale: 0.96, duration: 0.6 }, "-=0.25");
 
-            // 4. JUDUL MUNCUL PER KATA SAAT DI-SCROLL (GSAP + ScrollTrigger)
             document.querySelectorAll("[data-split-words]").forEach((heading) => {
                 const words = heading.textContent.trim().split(/\s+/);
                 heading.innerHTML = words
@@ -415,7 +615,7 @@
                         opacity: 1,
                         rotateX: 0,
                         duration: 0.75,
-                        stagger: 0.1,
+                        stagger: 0.09,
                         ease: "back.out(1.4)",
                         scrollTrigger: {
                             trigger: heading,
@@ -426,9 +626,8 @@
                 );
             });
 
-            // 5. PARALLAX FOTO SAAT DI-SCROLL (GSAP + ScrollTrigger)
             document.querySelectorAll("[data-parallax]").forEach((el) => {
-                const yMove = parseFloat(el.getAttribute("data-parallax")) || -22;
+                const yMove = parseFloat(el.getAttribute("data-parallax")) || 18;
                 gsap.to(el, {
                     y: yMove,
                     ease: "none",
@@ -441,17 +640,16 @@
                 });
             });
 
-            // 6. ANIMASI MASUK CARD MEMBAL / SPRING
             gsap.utils.toArray(".motion-card").forEach((card, index) => {
                 gsap.fromTo(
                     card,
-                    { y: 32, opacity: 0, scale: 0.97 },
+                    { y: 28, opacity: 0, scale: 0.97 },
                     {
                         y: 0,
                         opacity: 1,
                         scale: 1,
-                        duration: 0.65,
-                        delay: (index % 3) * 0.07,
+                        duration: 0.6,
+                        delay: (index % 3) * 0.06,
                         ease: "back.out(1.3)",
                         scrollTrigger: {
                             trigger: card,
@@ -462,13 +660,12 @@
                 );
             });
 
-            // 7. ANIMASI HOVER INTERAKTIF
             document.querySelectorAll(".motion-hover").forEach((item) => {
                 item.addEventListener("mouseenter", () => {
                     gsap.to(item, {
-                        y: -6,
-                        scale: 1.035,
-                        duration: 0.35,
+                        y: -5,
+                        scale: 1.03,
+                        duration: 0.3,
                         ease: "back.out(2)"
                     });
                 });
@@ -477,7 +674,7 @@
                     gsap.to(item, {
                         y: 0,
                         scale: 1,
-                        duration: 0.4,
+                        duration: 0.35,
                         ease: "power2.out"
                     });
                 });
