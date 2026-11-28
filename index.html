@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Muhammad Farhan - RPL & Desain</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+
+        /* Masking kata untuk animasi judul muncul per kata */
+        .word-wrap {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.08em;
+        }
+        .word-inner {
+            display: inline-block;
+            will-change: transform, opacity;
+        }
+
+        /* Highlight ala macOS */
+        .mac-highlight {
+            position: relative;
+            background-color: #A5D8FF;
+            color: #111827;
+            padding: 2px 12px;
+            display: inline-block;
+            border-radius: 4px;
+        }
+        .mac-highlight::before,
+        .mac-highlight::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 114%;
+            background-color: #007AFF;
+            top: -7%;
+            border-radius: 2px;
+        }
+        .mac-highlight::before { left: -2px; }
+        .mac-highlight::after { right: -2px; }
+
+        /* Dock ala macOS */
+        .mac-dock {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Bubble Skill */
+        .imessage-bubble {
+            background-color: #007AFF;
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+        .imessage-bubble-left {
+            background-color: #007AFF;
+            color: white;
+            border-radius: 18px 18px 18px 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200">
+
+    <!-- ==================== 1. HERO SECTION (TANPA FOTO, BERSIH) ==================== -->
+    <section class="relative bg-[#E2E2E5] pt-6 sm:pt-8 pb-20 sm:pb-28 px-4 overflow-hidden">
+        <!-- Menu Pill Atas -->
+        <nav class="hero-nav max-w-xl mx-auto flex flex-wrap justify-center gap-2 sm:gap-3 mb-14 sm:mb-20">
+            <a href="#about" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+                about me
+            </a>
+            <a href="#links" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+                links
+            </a>
+            <a href="#projects" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+                projects
+            </a>
+            <a href="#contact" data-lenis-link class="motion-hover px-4 py-1.5 rounded-full bg-white/85 hover:bg-white text-xs font-semibold text-neutral-700 shadow-sm">
+                contact
+            </a>
+        </nav>
+
+        <!-- Teks Besar & Dock -->
+        <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+            <span class="hero-badge text-xs sm:text-sm font-semibold text-neutral-700 bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm mb-4">
+                Halo, Selamat Datang di
+            </span>
+
+            <h1 data-split-words class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-neutral-900 leading-none mb-4">
+                portfolio farhan
+            </h1>
+
+            <p class="hero-badge text-sm sm:text-lg font-medium text-neutral-600 max-w-xl mb-10">
+                <strong class="text-neutral-900">Muhammad Farhan</strong> — Siswa SMK Jurusan RPL yang hobi ngoding & desain grafis (Poster, Logo, dll).
+            </p>
+
+            <!-- Dock Ikon Aplikasi -->
+            <div class="hero-dock mac-dock px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl flex items-center gap-2.5 sm:gap-4">
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="VS Code">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-red-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Laravel">
+                    <i class="fab fa-laravel"></i>
+                </div>
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Android Studio">
+                    <i class="fab fa-android"></i>
+                </div>
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="MySQL">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Desain Poster & Logo">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+                <div class="motion-hover w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-pink-500 text-white flex items-center justify-center text-base sm:text-lg shadow cursor-pointer" title="Figma & Grafis">
+                    <i class="fab fa-figma"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME SECTION (SATU-SATUNYA TEMPAT FOTO) ==================== -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+
+            <!-- Kolom Kiri: SATU-SATUNYA FOTO + Baris Tools -->
+            <div class="motion-card md:col-span-5 flex flex-col items-center">
+                <!-- GANTI src DI BAWAH INI DENGAN NAMA FILE FOTOMU (misal: src="foto-farhan.png") -->
+                <img
+                    src="3.jpeg"
+                    alt="Foto Muhammad Farhan"
+                    data-parallax="22"
+                    class="motion-hover w-60 sm:w-68 h-72 sm:h-84 object-cover rounded-3xl border border-neutral-200 shadow-lg mb-5"
+                />
+
+                <div class="flex flex-wrap justify-center gap-2 bg-neutral-100 p-2.5 rounded-2xl border border-neutral-200 shadow-sm">
+                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center text-xs font-bold cursor-default">HTML/CSS</span>
+                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Laravel</span>
+                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Kotlin</span>
+                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-pink-500 text-white flex items-center justify-center text-xs font-bold cursor-default">Poster</span>
+                    <span class="motion-hover px-2.5 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs font-bold cursor-default">Logo</span>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Judul Per Kata & Info -->
+            <div class="md:col-span-7">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-5">
+                    <span class="mac-highlight">
+                        <span data-split-words>about me</span>
+                    </span>
+                </h2>
+
+                <p class="motion-card text-neutral-600 text-sm sm:text-base leading-relaxed mb-4">
+                    Halo! Saya <strong class="text-neutral-900">Muhammad Farhan</strong>, siswa SMK jurusan <strong class="text-neutral-900">Rekayasa Perangkat Lunak (RPL)</strong>. Selain suka ngoding untuk membuat website, REST API, dan aplikasi Android, saya juga senang banget <strong class="text-neutral-900">ngedit poster, bikin logo, dan merancang desain visual</strong> lainnya.
+                </p>
+                <p class="motion-card text-neutral-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Kombinasi dunia koding dan desain bikin saya terbiasa mikirin alur sistem sekaligus tampilan visual yang menarik, rapi, dan enak dilihat.
+                </p>
+
+                <!-- Pendidikan & Bidang (Gaya Folder Biru macOS) -->
+                <h3 class="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">Bidang & Kesukaan</h3>
+                <div class="space-y-3 mb-7">
+                    <div class="motion-card motion-hover flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-sm">
+                        <i class="fas fa-folder text-3xl text-[#38A1F3]"></i>
+                        <div>
+                            <p class="text-sm font-bold text-neutral-900">Programming (SMK RPL)</p>
+                            <p class="text-xs text-neutral-500">Web Laravel, MySQL, REST API & Aplikasi Android Kotlin</p>
+                        </div>
+                    </div>
+                    <div class="motion-card motion-hover flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-50 border border-neutral-200/80 shadow-sm">
+                        <i class="fas fa-folder text-3xl text-[#38A1F3]"></i>
+                        <div>
+                            <p class="text-sm font-bold text-neutral-900">Desain Grafis — Edit Poster, Logo & Lainnya</p>
+                            <p class="text-xs text-neutral-500">Poster event/promosi, identitas logo, banner & konten visual kreatif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5 max-w-sm">
+                    <div class="motion-card motion-hover imessage-bubble self-end px-4 py-2.5 text-xs font-semibold shadow-sm">
+                        Ngoding — Web Laravel, API & Android Kotlin
+                    </div>
+                    <div class="motion-card motion-hover imessage-bubble-left self-start px-4 py-2.5 text-xs font-semibold shadow-sm">
+                        Desain — Edit Poster, Bikin Logo & Visual Lainnya
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 3. FOLDER LINKS ALA MACOS (TANPA FOTO TENGAH) ==================== -->
+    <section id="links" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 data-split-words class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900">
+                karya & tautan
+            </h2>
+            <p class="motion-card text-xs sm:text-sm text-neutral-500 mt-2">
+                Klik folder di bawah untuk melihat CV, repositori kode, desain, maupun Instagram saya.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-10 max-w-2xl mx-auto py-4">
+            <a href="#projects" data-lenis-link class="motion-card motion-hover group flex flex-col items-center text-center">
+                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
+                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">CV & Resume</span>
+            </a>
+
+            <a href="https://github.com/" target="_blank" class="motion-card motion-hover group flex flex-col items-center text-center">
+                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
+                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">GitHub Repo</span>
+            </a>
+
+            <a href="#projects" data-lenis-link class="motion-card motion-hover group flex flex-col items-center text-center">
+                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
+                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">Desain & Logo</span>
+            </a>
+
+            <!-- Ganti href di bawah dengan link Instagram kamu -->
+            <a href="https://instagram.com/" target="_blank" class="motion-card motion-hover group flex flex-col items-center text-center">
+                <i class="fas fa-folder text-6xl sm:text-7xl text-[#38A1F3] drop-shadow-sm"></i>
+                <span class="text-xs sm:text-sm font-semibold text-neutral-700 mt-2 inline-flex items-center gap-1">
+                    <i class="fab fa-instagram text-pink-500"></i> Instagram
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 4. TABLE OF CONTENT (PROYEK & DESAIN) ==================== -->
+    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+        <h2 data-split-words class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 mb-12 sm:mb-14">
+            table of content
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+
+            <!-- Card 01: Ngoding -->
+            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm">
+                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(01)</p>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
+                    <i class="fas fa-code text-5xl sm:text-6xl text-amber-500"></i>
+                </div>
+                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-yellow-300 text-neutral-900 text-xs font-bold shadow-sm">
+                    Web & API Coding
+                </span>
+                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
+                    Aplikasi CRUD Laravel, MySQL & REST API autentikasi token
+                </p>
+            </a>
+
+            <!-- Card 02: Desain Poster & Logo -->
+            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm">
+                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(02)</p>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-purple-50 border-2 border-purple-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
+                    <i class="fas fa-bezier-curve text-5xl sm:text-6xl text-purple-500"></i>
+                </div>
+                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-purple-200 text-neutral-900 text-xs font-bold shadow-sm">
+                    Poster & Logo Design
+                </span>
+                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
+                    Edit poster kreatif, pembuatan logo, serta desain grafis lainnya
+                </p>
+            </a>
+
+            <!-- Card 03: Android Kotlin -->
+            <a href="#" class="motion-card motion-hover group block p-6 rounded-3xl bg-white border border-neutral-200/90 shadow-sm sm:col-span-2 md:col-span-1">
+                <p class="text-xs font-mono text-neutral-400 mb-3 text-left">(03)</p>
+                <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-3xl bg-pink-50 border-2 border-pink-200 flex items-center justify-center group-hover:scale-105 transition duration-300">
+                    <i class="fas fa-mobile-screen-button text-5xl sm:text-6xl text-pink-500"></i>
+                </div>
+                <span class="inline-block mt-5 px-4 py-1 rounded-full bg-pink-200 text-neutral-900 text-xs font-bold shadow-sm">
+                    Android Kotlin
+                </span>
+                <p class="text-xs text-neutral-500 mt-2.5 max-w-[220px] mx-auto leading-relaxed">
+                    Aplikasi mobile Android dengan antarmuka modern & Room DB
+                </p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER / LET'S WORK TOGETHER ==================== -->
+    <footer id="contact" class="py-16 sm:py-24 px-4 text-center border-t border-neutral-100">
+        <div class="max-w-xl mx-auto">
+            <h2 data-split-words class="text-3xl sm:text-5xl font-bold tracking-tight text-neutral-900 leading-tight mb-5">
+                let's work together
+            </h2>
+
+            <p class="motion-card text-xs sm:text-sm text-neutral-500 mb-6">
+                Terbuka untuk kesempatan PKL, proyek ngoding, maupun pesanan desain poster, logo & visual lainnya.
+            </p>
+
+            <div class="motion-card inline-flex flex-wrap justify-center items-center gap-3 sm:gap-4 px-6 py-3 rounded-full border border-neutral-200 shadow-sm text-xs font-semibold text-neutral-700 mb-8 bg-white">
+                <a href="mailto:muhammadfarhan@example.com" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
+                    <i class="fas fa-envelope text-neutral-500"></i> Email
+                </a>
+                <span class="text-neutral-300">|</span>
+                <a href="https://github.com/" target="_blank" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
+                    <i class="fab fa-github text-neutral-700"></i> GitHub
+                </a>
+                <span class="text-neutral-300">|</span>
+                <!-- Ganti href di bawah dengan link Instagram kamu -->
+                <a href="https://instagram.com/" target="_blank" class="hover:text-pink-600 transition inline-flex items-center gap-1.5">
+                    <i class="fab fa-instagram text-pink-500"></i> Instagram
+                </a>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-[11px] text-neutral-400">
+                <span>muhammadfarhan@example.com</span>
+                <span>•</span>
+                <span>Muhammad Farhan — RPL & Desain</span>
+                <span>•</span>
+                <span>Indonesia</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT ANIMASI (LENIS + GSAP + SPRING MOTION) ==================== -->
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            // 1. INISIALISASI LENIS SMOOTH SCROLL
+            let lenis = null;
+            if (typeof Lenis !== "undefined") {
+                lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    wheelMultiplier: 1,
+                    touchMultiplier: 1.5
+                });
+
+                if (typeof ScrollTrigger !== "undefined") {
+                    lenis.on("scroll", ScrollTrigger.update);
+                }
+
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+            }
+
+            // Smooth scroll saat klik menu navigasi
+            document.querySelectorAll("[data-lenis-link]").forEach((anchor) => {
+                anchor.addEventListener("click", (e) => {
+                    const targetId = anchor.getAttribute("href");
+                    if (targetId && targetId.startsWith("#")) {
+                        e.preventDefault();
+                        const targetEl = document.querySelector(targetId);
+                        if (targetEl && lenis) {
+                            lenis.scrollTo(targetEl, { offset: -20 });
+                        } else if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }
+                });
+            });
+
+            // 2. DAFTARKAN SCROLLTRIGGER
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 3. ANIMASI HERO SAAT PERTAMA DIBUKA
+            const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            heroTl
+                .from(".hero-nav", { y: -25, opacity: 0, duration: 0.6 })
+                .from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
+                .from(".hero-dock", { y: 30, opacity: 0, scale: 0.95, duration: 0.6 }, "-=0.2");
+
+            // 4. JUDUL MUNCUL PER KATA SAAT DI-SCROLL (GSAP + ScrollTrigger)
+            document.querySelectorAll("[data-split-words]").forEach((heading) => {
+                const words = heading.textContent.trim().split(/\s+/);
+                heading.innerHTML = words
+                    .map(
+                        (word) =>
+                            `<span class="word-wrap mr-2 sm:mr-3"><span class="word-inner">${word}</span></span>`
+                    )
+                    .join("");
+
+                const innerWords = heading.querySelectorAll(".word-inner");
+
+                gsap.fromTo(
+                    innerWords,
+                    { yPercent: 115, opacity: 0, rotateX: -25 },
+                    {
+                        yPercent: 0,
+                        opacity: 1,
+                        rotateX: 0,
+                        duration: 0.75,
+                        stagger: 0.1,
+                        ease: "back.out(1.4)",
+                        scrollTrigger: {
+                            trigger: heading,
+                            start: "top 95%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+
+            // 5. PARALLAX FOTO SAAT DI-SCROLL (GSAP + ScrollTrigger)
+            document.querySelectorAll("[data-parallax]").forEach((el) => {
+                const yMove = parseFloat(el.getAttribute("data-parallax")) || -22;
+                gsap.to(el, {
+                    y: yMove,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 0.8
+                    }
+                });
+            });
+
+            // 6. ANIMASI MASUK CARD MEMBAL / SPRING
+            gsap.utils.toArray(".motion-card").forEach((card, index) => {
+                gsap.fromTo(
+                    card,
+                    { y: 32, opacity: 0, scale: 0.97 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.65,
+                        delay: (index % 3) * 0.07,
+                        ease: "back.out(1.3)",
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 96%",
+                            toggleActions: "play none none reverse"
+                        }
+                    }
+                );
+            });
+
+            // 7. ANIMASI HOVER INTERAKTIF
+            document.querySelectorAll(".motion-hover").forEach((item) => {
+                item.addEventListener("mouseenter", () => {
+                    gsap.to(item, {
+                        y: -6,
+                        scale: 1.035,
+                        duration: 0.35,
+                        ease: "back.out(2)"
+                    });
+                });
+
+                item.addEventListener("mouseleave", () => {
+                    gsap.to(item, {
+                        y: 0,
+                        scale: 1,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
